@@ -27,6 +27,13 @@ export default function Sidebar({ activeSection, setActiveSection, themeColor, t
           themeMode={themeMode}
         />
         <SidebarItem
+          label={<><Emoji name="storybook" className="mr-2" />Storybook</>}
+          isActive={activeSection === 'storybook'}
+          onClick={() => setActiveSection('storybook')}
+          themeColor={themeColor}
+          themeMode={themeMode}
+        />
+        <SidebarItem
           label={<><Emoji name="settings" className="mr-2" />Settings</>}
           isActive={activeSection === 'settings'}
           onClick={() => setActiveSection('settings')}

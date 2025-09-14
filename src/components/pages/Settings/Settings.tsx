@@ -121,7 +121,8 @@ export default function Settings({ themeColor, setThemeColor, themeMode, setThem
             onClick={resetSettings}
             className="px-4 py-2 bg-red-100 dark:bg-red-900 pink:bg-red-100 pink:dark:bg-red-900 blue:bg-red-100 blue:dark:bg-red-900 green:bg-red-100 green:dark:bg-red-900 text-red-800 dark:text-red-200 pink:text-red-800 pink:dark:text-red-200 blue:text-red-800 blue:dark:text-red-200 green:text-red-800 green:dark:text-red-200 rounded-md text-sm hover:bg-red-200 dark:hover:bg-red-800 pink:hover:bg-red-200 pink:dark:hover:bg-red-800 blue:hover:bg-red-200 blue:dark:hover:bg-red-800 green:hover:bg-red-200 green:dark:hover:bg-red-800"
           >
-            🔄 Reset to Default
+            <Emoji name="reset" className="mr-1" />
+            Reset to Default
           </button>
         </div>
       </div>
