@@ -1,7 +1,7 @@
 import Calendar from '../pages/Calendar'
 import Settings from '../pages/Settings'
 
-type ThemeColor = 'default' | 'pink'
+type ThemeColor = 'default' | 'pink' | 'blue' | 'green'
 type ThemeMode = 'light' | 'dark'
 
 interface MainContentProps {
@@ -14,7 +14,7 @@ interface MainContentProps {
 
 export default function MainContent({ activeSection, themeColor, setThemeColor, themeMode, setThemeMode }: MainContentProps) {
   return (
-    <div className="flex-1 p-8 bg-white dark:bg-gray-900 pink:bg-pink-50 pink:dark:bg-pink-950">
+    <div className="flex-1 p-8 bg-white dark:bg-gray-900 pink:bg-pink-50 pink:dark:bg-pink-950 blue:bg-blue-50 blue:dark:bg-blue-950 green:bg-green-50 green:dark:bg-green-950">
       {activeSection === 'calendar' && <Calendar />}
       {activeSection === 'settings' && (
         <Settings 

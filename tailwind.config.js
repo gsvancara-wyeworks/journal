@@ -12,6 +12,8 @@ export default {
   plugins: [
     function({ addVariant }) {
       addVariant('pink', '.pink &')
+      addVariant('blue', '.blue &')
+      addVariant('green', '.green &')
     }
   ],
 }
