@@ -14,6 +14,7 @@ export default {
       addVariant('pink', '.pink &')
       addVariant('blue', '.blue &')
       addVariant('green', '.green &')
+      addVariant('purple', '.purple &')
     }
   ],
 }

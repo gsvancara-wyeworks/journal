@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Sidebar from '../components/layout/Sidebar'
 import MainContent from '../components/layout/MainContent'
 
-type ThemeColor = 'default' | 'pink' | 'blue' | 'green'
+type ThemeColor = 'default' | 'pink' | 'blue' | 'green' | 'purple'
 type ThemeMode = 'light' | 'dark'
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
   }, [])
 
   const applyTheme = (color: ThemeColor, mode: ThemeMode) => {
-    document.documentElement.classList.remove('dark', 'pink', 'blue', 'green')
+    document.documentElement.classList.remove('dark', 'pink', 'blue', 'green', 'purple')
     if (mode === 'dark') {
       document.documentElement.classList.add('dark')
     }
@@ -47,7 +47,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900 pink:bg-pink-50 pink:dark:bg-pink-950 blue:bg-blue-50 blue:dark:bg-blue-950 green:bg-green-50 green:dark:bg-green-950">
+    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900 pink:bg-pink-50 pink:dark:bg-pink-950 blue:bg-blue-50 blue:dark:bg-blue-950 green:bg-green-50 green:dark:bg-green-950 purple:bg-purple-50 purple:dark:bg-purple-950">
       <Sidebar 
         activeSection={activeSection} 
         setActiveSection={setActiveSection}

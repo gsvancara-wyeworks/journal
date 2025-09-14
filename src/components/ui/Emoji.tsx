@@ -5,11 +5,16 @@ interface EmojiProps {
 }
 
 const emojis = {
-  journal: '📒',
-  calendar: '📅',
-  settings: '⚙️',
-  sun: '☀️',
-  moon: '🌙'
+  journal: '📓',
+  calendar: '🗓️',
+  settings: '🎛️',
+  sun: '🌞',
+  moon: '🌚',
+  themeDefault: '🌟',
+  themePink: '🌺',
+  themeBlue: '🌊',
+  themeGreen: '🌿',
+  themePurple: '🔮'
 }
 
 const sizes = {
