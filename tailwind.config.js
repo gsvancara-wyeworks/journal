@@ -9,5 +9,9 @@ export default {
   theme: {
     extend: {},
   },
-  plugins: [],
+  plugins: [
+    function({ addVariant }) {
+      addVariant('pink', '.pink &')
+    }
+  ],
 }

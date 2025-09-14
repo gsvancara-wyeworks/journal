@@ -1,26 +1,90 @@
 import Emoji from '../../ui/Emoji'
 
+type ThemeColor = 'default' | 'pink'
+type ThemeMode = 'light' | 'dark'
+
 interface SettingsProps {
-  isDarkMode: boolean
-  setIsDarkMode: (isDark: boolean) => void
+  themeColor: ThemeColor
+  setThemeColor: (color: ThemeColor) => void
+  themeMode: ThemeMode
+  setThemeMode: (mode: ThemeMode) => void
 }
 
-export default function Settings({ isDarkMode, setIsDarkMode }: SettingsProps) {
+export default function Settings({ themeColor, setThemeColor, themeMode, setThemeMode }: SettingsProps) {
+  const resetSettings = () => {
+    setThemeMode('light')
+    setThemeColor('default')
+  }
+
   return (
     <div>
-      <h2 className="text-xl font-light text-gray-800 dark:text-white">
+      <h2 className="text-xl font-light text-gray-800 dark:text-white pink:text-pink-900 pink:dark:text-pink-100">
         <Emoji name="settings" className="mr-2" />
         Settings
       </h2>
-      <div className="mt-6">
-        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-md">
-          <span className="text-gray-700 dark:text-gray-200">Theme</span>
+      
+      <div className="mt-6 space-y-4">
+        {/* Theme Mode */}
+        <div className="p-3 bg-gray-50 dark:bg-gray-800 pink:bg-pink-100 pink:dark:bg-pink-900 rounded-md">
+          <span className="text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 block mb-3">Mode</span>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setThemeMode('light')}
+              className={`px-3 py-2 rounded-md text-sm ${
+                themeMode === 'light' 
+                  ? 'bg-blue-200 text-blue-900' 
+                  : 'bg-gray-200 dark:bg-gray-700 pink:bg-pink-200 pink:dark:bg-pink-800 text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+              }`}
+            >
+              ☀️ Light
+            </button>
+            <button
+              onClick={() => setThemeMode('dark')}
+              className={`px-3 py-2 rounded-md text-sm ${
+                themeMode === 'dark' 
+                  ? 'bg-gray-700 text-white' 
+                  : 'bg-gray-200 dark:bg-gray-700 pink:bg-pink-200 pink:dark:bg-pink-800 text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+              }`}
+            >
+              🌙 Dark
+            </button>
+          </div>
+        </div>
+
+        {/* Theme Color */}
+        <div className="p-3 bg-gray-50 dark:bg-gray-800 pink:bg-pink-100 pink:dark:bg-pink-900 rounded-md">
+          <span className="text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 block mb-3">Color Theme</span>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setThemeColor('default')}
+              className={`px-3 py-2 rounded-md text-sm ${
+                themeColor === 'default' 
+                  ? 'bg-yellow-200 text-yellow-900' 
+                  : 'bg-gray-200 dark:bg-gray-700 pink:bg-pink-200 pink:dark:bg-pink-800 text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+              }`}
+            >
+              🟡 Default
+            </button>
+            <button
+              onClick={() => setThemeColor('pink')}
+              className={`px-3 py-2 rounded-md text-sm ${
+                themeColor === 'pink' 
+                  ? 'bg-pink-300 text-pink-900' 
+                  : 'bg-gray-200 dark:bg-gray-700 pink:bg-pink-200 pink:dark:bg-pink-800 text-gray-700 dark:text-gray-200 pink:text-pink-800 pink:dark:text-pink-200 hover:bg-gray-300 dark:hover:bg-gray-600'
+              }`}
+            >
+              🌸 Pink
+            </button>
+          </div>
+        </div>
+
+        {/* Reset Button */}
+        <div className="p-3 bg-gray-50 dark:bg-gray-800 pink:bg-pink-100 pink:dark:bg-pink-900 rounded-md">
           <button
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            className="flex items-center p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-md text-gray-700 dark:text-gray-200"
+            onClick={resetSettings}
+            className="px-4 py-2 bg-red-100 dark:bg-red-900 pink:bg-red-100 pink:dark:bg-red-900 text-red-800 dark:text-red-200 pink:text-red-800 pink:dark:text-red-200 rounded-md text-sm hover:bg-red-200 dark:hover:bg-red-800 pink:hover:bg-red-200 pink:dark:hover:bg-red-800"
           >
-            <Emoji name={isDarkMode ? 'sun' : 'moon'} className="mr-2" />
-            {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+            🔄 Reset to Default
           </button>
         </div>
       </div>
